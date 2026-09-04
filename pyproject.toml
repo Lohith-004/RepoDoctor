@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repodoctor"
+version = "0.1.0"
+description = "Production-grade, local-first repository health analyzer."
+readme = "README.md"
+authors = [
+    { name = "RepoDoctor Maintainers", email = "maintainers@repodoctor.org" }
+]
+license = { text = "MIT" }
+requires-python = ">=3.11"
+keywords = [
+    "repository-health",
+    "linter",
+    "code-quality",
+    "open-source",
+    "developer-tools",
+    "best-practices",
+    "security-scanner"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+repodoctor = "repodoctor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/repodoctor/repodoctor"
+Documentation = "https://github.com/repodoctor/repodoctor/tree/main/docs"
+Repository = "https://github.com/repodoctor/repodoctor.git"
+Issues = "https://github.com/repodoctor/repodoctor/issues"
+Changelog = "https://github.com/repodoctor/repodoctor/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q --strict-markers --basetemp=.pytest_temp"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.repodoctor]
+fail_under = 80
+ignore_rules = []
+format = "terminal"

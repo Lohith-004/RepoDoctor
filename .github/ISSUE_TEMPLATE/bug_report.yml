@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report a reproducible bug or unexpected error in RepoDoctor
+title: "[BUG]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting a bug. Please ensure you are testing against the latest version.
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Provide the exact CLI command and reproduction steps.
+      placeholder: |
+        1. Run 'repodoctor /path/to/repo'
+        2. Encounter error...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: CLI Output / Traceback
+      description: Paste relevant CLI output with --debug enabled if applicable.
+      render: shell
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Linux
+        - macOS
+        - Windows
+    validations:
+      required: true
+  - type: input
+    id: python-version
+    attributes:
+      label: Python Version
+      placeholder: "e.g. Python 3.11.9"
+    validations:
+      required: true

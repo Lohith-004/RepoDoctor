@@ -1,0 +1,62 @@
+name: Health Rule Proposal
+description: Propose a new repository health check rule for RepoDoctor
+title: "[RULE]: "
+labels: ["rule-proposal", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: RepoDoctor is modular and welcomes new health checks! Please outline the proposed rule below.
+  - type: input
+    id: rule-id
+    attributes:
+      label: Suggested Rule Identifier
+      placeholder: "e.g. DOCK001, SEC004, DOC004"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Health Category
+      options:
+        - DOCUMENTATION
+        - TESTING
+        - SECURITY
+        - PROJECT
+        - OPEN_SOURCE
+        - GITHUB
+        - HYGIENE
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Default Severity
+      options:
+        - CRITICAL
+        - HIGH
+        - MEDIUM
+        - LOW
+        - INFO
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why does this rule matter?
+      description: Explain why repositories benefit from following this practice.
+    validations:
+      required: true
+  - type: textarea
+    id: detection-logic
+    attributes:
+      label: Proposed Detection Logic
+      description: How should RepoDoctor safely detect if a repository passes or fails this check?
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Actionable Recommendation
+      description: What specific instructions should RepoDoctor provide to developers to resolve this finding?
+    validations:
+      required: true

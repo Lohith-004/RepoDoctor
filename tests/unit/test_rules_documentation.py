@@ -71,12 +71,15 @@ def test_readme_usage_rule(tmp_path: Path) -> None:
     assert res_usage.is_passed
 
 
-def test_readme_usage_rule_installation_heading_only(tmp_path: Path) -> None:
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16"])
+def test_readme_usage_rule_installation_heading_only(
+    tmp_path: Path, encoding: str
+) -> None:
     rule = ReadmeUsageRule()
     readme = tmp_path / "README.md"
     readme.write_text(
         "# Project Title\n\nGeneral description of the project.\n\n## Installation\n\nRun pip install mypkg.\n",
-        encoding="utf-8",
+        encoding=encoding,
     )
     ctx = RepositoryContext(tmp_path)
     res = rule.evaluate(ctx)
@@ -86,12 +89,13 @@ def test_readme_usage_rule_installation_heading_only(tmp_path: Path) -> None:
     assert "matched: install, installation" in res.passed[0].message
 
 
-def test_readme_usage_rule_usage_heading_only(tmp_path: Path) -> None:
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16"])
+def test_readme_usage_rule_usage_heading_only(tmp_path: Path, encoding: str) -> None:
     rule = ReadmeUsageRule()
     readme = tmp_path / "README.md"
     readme.write_text(
         "# Project Title\n\nGeneral description of the project.\n\n## Usage\n\nRun python -m mypkg to start.\n",
-        encoding="utf-8",
+        encoding=encoding,
     )
     ctx = RepositoryContext(tmp_path)
     res = rule.evaluate(ctx)
@@ -141,14 +145,17 @@ def test_readme_usage_rule_case_variations(tmp_path: Path, heading: str, matched
     assert matched_snippet in res.passed[0].message
 
 
-def test_readme_usage_rule_genuinely_lacking_guidance_fails(tmp_path: Path) -> None:
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16"])
+def test_readme_usage_rule_genuinely_lacking_guidance_fails(
+    tmp_path: Path, encoding: str
+) -> None:
     rule = ReadmeUsageRule()
     readme = tmp_path / "README.md"
     readme.write_text(
         "# Abstract Theory\n\n"
         "This project presents an abstract algebraic model without concrete deployment details.\n"
         "It focuses purely on formal verification and theorem proving.\n",
-        encoding="utf-8",
+        encoding=encoding,
     )
     ctx = RepositoryContext(tmp_path)
     res = rule.evaluate(ctx)
